@@ -3,6 +3,8 @@ using Dapr.Workflow;
 using WorkflowApp;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.AddServiceDefaults();
 builder.Services.AddSingleton<HttpClient>(DaprClient.CreateInvokeHttpClient(appId: "shipping-app"));
 builder.Services.AddDaprClient();
 
@@ -15,6 +17,8 @@ builder.Services.AddDaprWorkflow(options =>{
     options.RegisterActivity<RegisterShipment>();
 });
 var app = builder.Build();
+
+app.MapDefaultEndpoints();
 
 app.MapPost("/validateOrder", async (
     DaprWorkflowClient daprWorkflowClient,

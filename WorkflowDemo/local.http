@@ -1,11 +1,12 @@
-@workflow-url=http://localhost:5049
-@dapr-url=http://localhost:3504
-@shipping-url=http://localhost:5051
+### Variables
+@workflowUrl = http://localhost:5049
+@daprUrl = http://localhost:3504
+@shippingUrl = http://localhost:5051
 @orderId={{$guid}}
 @productId=RBD1000
 
 ### Restock inventory
-POST {{workflow-url}}/inventory/restock
+POST {{workflowUrl}}/inventory/restock
 Content-Type: application/json
 
 {
@@ -14,12 +15,12 @@ Content-Type: application/json
 }
 
 ### Get inventory
-GET {{workflow-url}}/inventory/{{productId}}
+GET {{workflowUrl}}/inventory/{{productId}}
 
 
 ### Schedule a workflow instance via the .NET application
 # @name validateOrderResponse
-POST {{workflow-url}}/validateOrder
+POST {{workflowUrl}}/validateOrder
 Content-Type: application/json
 
 {
@@ -37,10 +38,10 @@ Content-Type: application/json
 
 ### GET workflow status directly via the Dapr HTTP API
 @instanceId={{validateOrderResponse.response.headers.Location}}
-GET {{dapr-url}}/v1.0/workflows/dapr/{{instanceId}}
+GET {{daprUrl}}/v1.0/workflows/dapr/{{instanceId}}
 
 ### Schedule a workflow instance directly via the Dapr HTTP API
-POST {{dapr-url}}/v1.0/workflows/dapr/ValidateOrderWorkflow/start?instanceID={{orderId}}
+POST {{daprUrl}}/v1.0/workflows/dapr/ValidateOrderWorkflow/start?instanceID={{orderId}}
 Content-Type: application/json
 
 {
@@ -58,7 +59,7 @@ Content-Type: application/json
 
 ### Calculate shipping cost
 
-POST {{shipping-url}}/calculateCost
+POST {{shippingUrl}}/calculateCost
 Content-Type: application/json
 
 {

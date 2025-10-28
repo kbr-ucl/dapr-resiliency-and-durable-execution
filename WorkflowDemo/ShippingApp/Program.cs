@@ -1,6 +1,10 @@
 var builder = WebApplication.CreateBuilder(args);
+
+builder.AddServiceDefaults();
 builder.Services.AddDaprClient();
 var app = builder.Build();
+
+app.MapDefaultEndpoints();
 
 app.MapPost("/calculateCost", (
     ShippingCostRequest shippingRequest) => {

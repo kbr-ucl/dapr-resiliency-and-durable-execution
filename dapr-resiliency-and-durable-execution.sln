@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.5.002.0
+# Visual Studio Version 18
+VisualStudioVersion = 18.0.11123.170 d18.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ResiliencyDemo", "ResiliencyDemo", "{03FE0F85-CA6E-405C-B725-6536273FA5D1}"
 EndProject
@@ -10,10 +10,20 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AppB", "ResiliencyDemo\AppB\AppB.csproj", "{210D6A3A-3B3A-4138-AA8F-4BE30163575B}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "WorkflowDemo", "WorkflowDemo", "{F109BA5F-C8A6-4B08-93D2-0D420196F6F3}"
+	ProjectSection(SolutionItems) = preProject
+		WorkflowDemo\Resources\data.db = WorkflowDemo\Resources\data.db
+		WorkflowDemo\Resources\inventory.yaml = WorkflowDemo\Resources\inventory.yaml
+		WorkflowDemo\local.http = WorkflowDemo\local.http
+		WorkflowDemo\Resources\statestore.yaml = WorkflowDemo\Resources\statestore.yaml
+	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ShippingApp", "WorkflowDemo\ShippingApp\ShippingApp.csproj", "{9D6081B6-2CE7-4F50-AD7B-587B6F8E04BD}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WorkflowApp", "WorkflowDemo\WorkflowApp\WorkflowApp.csproj", "{B4374719-4688-4DAE-B099-CFA028576B77}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Resiliency.AppHost", "Resiliency.AppHost\Resiliency.AppHost.csproj", "{8498D013-DE61-4485-AE89-646422559634}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Resiliency.ServiceDefaults", "Resiliency.ServiceDefaults\Resiliency.ServiceDefaults.csproj", "{E9E1AD2D-4509-E37B-400A-52279446A11A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -37,6 +47,14 @@ Global
 		{B4374719-4688-4DAE-B099-CFA028576B77}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B4374719-4688-4DAE-B099-CFA028576B77}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B4374719-4688-4DAE-B099-CFA028576B77}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8498D013-DE61-4485-AE89-646422559634}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8498D013-DE61-4485-AE89-646422559634}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8498D013-DE61-4485-AE89-646422559634}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8498D013-DE61-4485-AE89-646422559634}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E9E1AD2D-4509-E37B-400A-52279446A11A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E9E1AD2D-4509-E37B-400A-52279446A11A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E9E1AD2D-4509-E37B-400A-52279446A11A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E9E1AD2D-4509-E37B-400A-52279446A11A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
